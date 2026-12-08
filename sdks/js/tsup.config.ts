@@ -1,6 +1,34 @@
-import { existsSync } from "node:fs";
-import { resolve } from "node:path";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, isAbsolute, relative, resolve, win32 } from "node:path";
 import { defineConfig, type Options } from "tsup";
+
+// tsup's CommonJS pass writes absolute paths (the build folder, so the builder's user and folder
+// names) into the maps' "sources" and "file". The maps ship in the package: make every path
+// relative to the map, as the ESM maps already are (test/sourcemap-paths.test.ts).
+const absolute = (p: string): boolean => isAbsolute(p) || win32.isAbsolute(p);
+async function relativizeSourceMaps(): Promise<void> {
+  const dist = resolve("dist");
+  if (!existsSync(dist)) return;
+  // Only the .cjs maps: the next config writes them and nothing else does, while the other configs
+  // build in parallel and may be writing their own maps at this moment.
+  for (const f of readdirSync(dist).filter((n) => n.endsWith(".cjs.map"))) {
+    const file = resolve(dist, f);
+    const map = JSON.parse(readFileSync(file, "utf8")) as { sources?: string[]; file?: string };
+    let changed = false;
+    if (map.sources) {
+      map.sources = map.sources.map((s) => {
+        if (!absolute(s)) return s;
+        changed = true;
+        return relative(dirname(file), s).replaceAll("\\", "/");
+      });
+    }
+    if (map.file && absolute(map.file)) {
+      map.file = map.file.split(/[\\/]/).pop();
+      changed = true;
+    }
+    if (changed) writeFileSync(file, JSON.stringify(map));
+  }
+}
 
 // One entry per package.json "exports" subpath (brief Task 1, Step 1). The shared core
 // (src/core/*) is not published on its own: it has no entry here, only the modules that
@@ -92,6 +120,8 @@ if (nextEntry) {
     sourcemap: true,
     clean: configs.length === 0,
     splitting: true,
+    // The only CommonJS build, so the only one whose maps get absolute paths.
+    onSuccess: relativizeSourceMaps,
   });
 }
 
