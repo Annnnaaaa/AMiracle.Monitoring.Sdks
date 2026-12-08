@@ -1,0 +1,56 @@
+# Publishes the Flutter SDK (amiracle_monitoring) to pub.dev.
+#
+# Trigger: pushing a tag `flutter-v<version>` (the version in pubspec.yaml), then approving the run
+# in the `release` environment. Nothing publishes on an ordinary push.
+#
+# No token: pub.dev's automated publishing accepts this workflow's OIDC credential. pub.dev only
+# allows it for a package that already exists, so version 1 is published by hand
+# (`flutter pub publish` in sdks/flutter/amiracle_monitoring). Then, on pub.dev: the package's
+# Admin tab -> Automated publishing -> Enable publishing from GitHub Actions, repository
+# Annnnaaaa/AMiracle.Monitoring.Sdks, tag pattern `flutter-v{{version}}`, and require the
+# GitHub Actions environment `release`.
+name: publish-pub
+
+on:
+  push:
+    tags: ['flutter-v*']
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: sdks/flutter/amiracle_monitoring
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write   # the OIDC credential pub.dev accepts in place of a token
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Sets up the pub.dev OIDC credential; Flutter's pub uses it.
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version: '3.47.9'
+          channel: stable
+
+      - name: Tag matches the package version
+        run: |
+          v="$(grep -oP '(?<=^version: ).+' pubspec.yaml)"
+          [ "$v" = "${GITHUB_REF_NAME#flutter-v}" ] || { echo "::error::pubspec.yaml is $v, tag is $GITHUB_REF_NAME"; exit 1; }
+
+      - name: A licence is chosen
+        run: '[ -f LICENSE ] || { echo "::error::sdks/flutter/amiracle_monitoring/LICENSE is missing"; exit 1; }'
+
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+      - run: flutter pub publish --force

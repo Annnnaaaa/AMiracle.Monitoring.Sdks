@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "types": ["node"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "declaration": true,
+    "isolatedModules": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "noEmit": true
+  },
+  "include": ["src", "test"],
+  // The fixture Next.js app has its own tsconfig.json (JSX, DOM lib, "next" plugin) and is
+  // typechecked by `next build` itself, not by this package's own `tsc --noEmit` -- it also
+  // imports "@annnnaaaa/monitoring/*" by its published subpaths, which only resolve once `npm
+  // run build` has written dist/ (brief: the fixture consumes this package via a local path, the
+  // same as any real consumer would).
+  "exclude": ["test/fixtures/next-app"]
+}

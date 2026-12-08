@@ -1,0 +1,14 @@
+<Project>
+  <!-- The Sentry SDK's build targets add [AssemblyMetadata("Sentry.ProjectDirectory", "<this project's folder>")],
+       which puts C:\Users\<you>\... into every DLL that references Sentry, and it has no switch to turn that off.
+       Release builds map source paths to /_/ (Directory.Build.props), so the attribute has nothing left to shorten
+       there: drop the generated file before it is compiled. -->
+  <Target Name="DropSentryProjectDirectory"
+          AfterTargets="WriteSentryAttributes"
+          BeforeTargets="CoreCompile"
+          Condition="'$(Configuration)' == 'Release' And '$(SentryAttributesFilePath)' != ''">
+    <ItemGroup>
+      <Compile Remove="$(SentryAttributesFilePath)" />
+    </ItemGroup>
+  </Target>
+</Project>

@@ -1,0 +1,22 @@
+name: amiracle_monitoring
+description: >-
+  AMiracle.Monitoring for Flutter apps: crashes and errors to GlitchTip, logs to OpenObserve
+  through the ingest gate, with personal data scrubbed on the device.
+version: 0.2.1
+repository: https://github.com/Annnnaaaa/AMiracle.Monitoring.Sdks/tree/main/sdks/flutter/amiracle_monitoring
+
+environment:
+  sdk: ^3.12.0
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: 1.6.0
+  sentry_flutter: 10.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  fake_async: 1.3.3
+  flutter_lints: ^6.0.0

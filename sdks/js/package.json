@@ -1,0 +1,137 @@
+{
+  "name": "@annnnaaaa/monitoring",
+  "version": "0.2.0",
+  "description": "AMiracle.Monitoring JavaScript SDK: browser, Node, edge and Next.js telemetry (OTLP, PII scrubbing, privacy-first analytics).",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Annnnaaaa/AMiracle.Monitoring.Sdks.git",
+    "directory": "sdks/js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "sideEffects": [
+    "./dist/script.js",
+    "./dist/node-register.js"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "import": "./dist/browser.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "import": "./dist/node.js"
+    },
+    "./node/register": {
+      "types": "./dist/node-register.d.ts",
+      "import": "./dist/node-register.js"
+    },
+    "./edge": {
+      "types": "./dist/edge.d.ts",
+      "import": "./dist/edge.js"
+    },
+    "./tunnel": {
+      "types": "./dist/tunnel.d.ts",
+      "import": "./dist/tunnel.js"
+    },
+    "./next": {
+      "types": "./dist/next.d.ts",
+      "import": "./dist/next.js",
+      "require": "./dist/next.cjs"
+    },
+    "./next/tunnel": {
+      "types": "./dist/next-tunnel.d.ts",
+      "import": "./dist/next-tunnel.js"
+    },
+    "./script": {
+      "types": "./dist/script.d.ts",
+      "import": "./dist/script.js"
+    }
+  },
+  "bin": {
+    "amiracle-next-build": "./dist/amiracle-next-build.js"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@opentelemetry/api": "1.9.1",
+    "@opentelemetry/api-logs": "0.223.0",
+    "@opentelemetry/core": "2.12.0",
+    "@opentelemetry/exporter-logs-otlp-proto": "0.223.0",
+    "@opentelemetry/exporter-metrics-otlp-proto": "0.223.0",
+    "@opentelemetry/exporter-trace-otlp-proto": "0.223.0",
+    "@opentelemetry/instrumentation": "0.223.0",
+    "@opentelemetry/instrumentation-document-load": "0.68.0",
+    "@opentelemetry/instrumentation-fetch": "0.223.0",
+    "@opentelemetry/instrumentation-http": "0.223.0",
+    "@opentelemetry/instrumentation-pino": "0.69.0",
+    "@opentelemetry/instrumentation-runtime-node": "0.36.1",
+    "@opentelemetry/instrumentation-undici": "0.33.0",
+    "@opentelemetry/instrumentation-winston": "0.68.1",
+    "@opentelemetry/instrumentation-xml-http-request": "0.223.0",
+    "@opentelemetry/resources": "2.12.0",
+    "@opentelemetry/sdk-logs": "0.223.0",
+    "@opentelemetry/sdk-metrics": "2.12.0",
+    "@opentelemetry/sdk-node": "0.223.0",
+    "@opentelemetry/sdk-trace-base": "2.12.0",
+    "@opentelemetry/sdk-trace-node": "2.12.0",
+    "@opentelemetry/sdk-trace-web": "2.12.0",
+    "@opentelemetry/semantic-conventions": "1.43.0",
+    "@opentelemetry/winston-transport": "0.34.0",
+    "@rrweb/record": "2.0.1",
+    "@sentry/browser": "11.8.0",
+    "@sentry/cli": "3.8.0",
+    "@sentry/cloudflare": "11.8.0",
+    "@sentry/core": "11.8.0",
+    "@sentry/node": "11.8.0",
+    "@sentry/vercel-edge": "11.8.0",
+    "web-vitals": "6.2.0"
+  },
+  "peerDependencies": {
+    "express": "^5",
+    "next": ">=15"
+  },
+  "peerDependenciesMeta": {
+    "express": {
+      "optional": true
+    },
+    "next": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/node": "26.6.5",
+    "esbuild": "0.28.2",
+    "express": "5.3.0",
+    "happy-dom": "21.0.3",
+    "miniflare": "4.20260730.0",
+    "next": "16.4.6",
+    "pino": "10.4.0",
+    "protobufjs": "8.8.1",
+    "tsup": "9.0.0",
+    "typescript": "5.9.3",
+    "vite": "8.3.4",
+    "vitest": "5.0.5",
+    "winston": "3.19.0"
+  },
+  "allowScripts": {
+    "protobufjs@7.6.6": true,
+    "esbuild@0.28.2": true,
+    "workerd@1.20260730.1": true,
+    "@sentry/cli@3.8.0": true
+  }
+}

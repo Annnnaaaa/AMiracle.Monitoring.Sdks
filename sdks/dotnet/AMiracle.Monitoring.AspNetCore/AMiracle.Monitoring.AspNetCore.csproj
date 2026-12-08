@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>AMiracle.Monitoring</RootNamespace>
+
+    <!-- Package -->
+    <PackageId>AMiracle.Monitoring.AspNetCore</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>AMiracle</Authors>
+    <Description>One line to send an ASP.NET Core app's traces, metrics and logs to AMiracle.Monitoring (OpenTelemetry over OTLP/HTTP) and its exceptions to GlitchTip (Sentry SDK).</Description>
+    <PackageTags>opentelemetry;observability;sentry;glitchtip;amiracle</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IsPackable>true</IsPackable>
+    <RepositoryUrl>https://github.com/Annnnaaaa/AMiracle.Monitoring.Sdks</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <!-- Source Link (built into the .NET SDK for GitHub): debuggers step into the exact commit. -->
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.19.1" />
+    <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.19.1" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.19.0" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.Http" Version="1.19.0" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.Runtime" Version="1.19.0" />
+    <PackageReference Include="Sentry.AspNetCore" Version="6.12.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+    <InternalsVisibleTo Include="AMiracle.Monitoring.AspNetCore.Tests" />
+  </ItemGroup>
+
+</Project>

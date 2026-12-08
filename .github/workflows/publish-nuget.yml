@@ -1,0 +1,71 @@
+# Publishes the .NET SDK (AMiracle.Monitoring.AspNetCore, AMiracle.Monitoring.Serilog) to nuget.org.
+#
+# Trigger: pushing a tag `dotnet-v<version>` (the <Version> in both .csproj files), then approving
+# the run in the `release` environment. Nothing publishes on an ordinary push.
+#
+# No long-lived API key: nuget.org's trusted publishing exchanges this workflow's OIDC credential
+# for an API key that lives about an hour. One-time setup on nuget.org: your account ->
+# Trusted Publishing -> add a policy for repository owner Annnnaaaa, repository
+# AMiracle.Monitoring.Sdks, workflow file publish-nuget.yml, environment release.
+# The repository secret NUGET_USER holds your nuget.org user name (a name, not a credential).
+name: publish-nuget
+
+on:
+  push:
+    tags: ['dotnet-v*']
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write   # the OIDC credential nuget.org exchanges for a short-lived API key
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Tag matches the package versions
+        run: |
+          tag="${GITHUB_REF_NAME#dotnet-v}"
+          for p in AMiracle.Monitoring.AspNetCore AMiracle.Monitoring.Serilog; do
+            v="$(grep -oP '(?<=<Version>)[^<]+' sdks/dotnet/$p/$p.csproj)"
+            [ "$v" = "$tag" ] || { echo "::error::$p is $v, tag is $tag"; exit 1; }
+          done
+
+      - name: A licence is chosen
+        run: |
+          [ -f LICENSE ] || { echo "::error::LICENSE is missing"; exit 1; }
+          for p in AMiracle.Monitoring.AspNetCore AMiracle.Monitoring.Serilog; do
+            grep -q '<PackageLicenseExpression>' sdks/dotnet/$p/$p.csproj || { echo "::error::$p has no PackageLicenseExpression"; exit 1; }
+          done
+
+      - name: Test
+        run: dotnet test tests/AMiracle.Monitoring.AspNetCore.Tests -c Release
+
+      - name: Pack
+        run: |
+          for p in AMiracle.Monitoring.AspNetCore AMiracle.Monitoring.Serilog; do
+            dotnet pack sdks/dotnet/$p/$p.csproj -c Release -o artifacts
+          done
+
+      - name: Log in to nuget.org (trusted publishing)
+        id: login
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      - name: Push
+        run: >-
+          dotnet nuget push "artifacts/*.nupkg"
+          --api-key "${{ steps.login.outputs.NUGET_API_KEY }}"
+          --source https://api.nuget.org/v3/index.json
+          --skip-duplicate

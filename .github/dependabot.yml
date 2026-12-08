@@ -1,0 +1,7 @@
+# Keeps the pinned GitHub Actions (pinned by commit, so a moved tag cannot change them) up to date.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

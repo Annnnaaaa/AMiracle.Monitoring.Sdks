@@ -1,0 +1,63 @@
+# Publishes the JavaScript SDK to npmjs.com.
+#
+# Trigger: pushing a tag `js-v<version>` (the version in sdks/js/package.json), then approving the
+# run in the `release` environment. Nothing publishes on an ordinary push.
+#
+# No npm token exists anywhere: npm's trusted publishing lets this workflow, and only this workflow
+# file in this repository, publish the package, using a short-lived OIDC credential from GitHub.
+# npm adds a provenance statement (built from which commit, by which workflow) to every version.
+# One-time setup on npmjs.com: package settings -> Trusted publishing -> GitHub Actions,
+# repository Annnnaaaa/AMiracle.Monitoring.Sdks, workflow publish-npm.yml, environment release.
+name: publish-npm
+
+on:
+  push:
+    tags: ['js-v*']
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: sdks/js
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write   # the OIDC credential trusted publishing exchanges for a one-time publish right
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+
+      # Trusted publishing needs npm 11.5.1 or later.
+      - run: npm install --global npm@^11.5.1
+
+      - name: Tag matches the package version
+        run: |
+          v="$(node -p "require('./package.json').version")"
+          [ "$v" = "${GITHUB_REF_NAME#js-v}" ] || { echo "::error::package.json is $v, tag is $GITHUB_REF_NAME"; exit 1; }
+
+      - name: A licence is chosen
+        run: |
+          [ -f LICENSE ] || { echo "::error::sdks/js/LICENSE is missing"; exit 1; }
+          [ "$(node -p "require('./package.json').license")" != "UNLICENSED" ] || { echo "::error::package.json license is still UNLICENSED"; exit 1; }
+
+      - run: npm ci
+      - run: npm run build
+      - run: npm run typecheck
+      # The Next.js fixture app the tests build has its own dependencies (and links this package).
+      - name: Install the test fixture app
+        run: npm ci
+        working-directory: sdks/js/test/fixtures/next-app
+      - run: npm test
+
+      - run: npm publish --access public

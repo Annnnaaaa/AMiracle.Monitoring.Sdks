@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/sdks/" />
+  <Folder Name="/sdks/dotnet/">
+    <Project Path="sdks/dotnet/AMiracle.Monitoring.AspNetCore/AMiracle.Monitoring.AspNetCore.csproj" />
+    <Project Path="sdks/dotnet/AMiracle.Monitoring.Serilog/AMiracle.Monitoring.Serilog.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AMiracle.Monitoring.AspNetCore.Tests/AMiracle.Monitoring.AspNetCore.Tests.csproj" />
+  </Folder>
+</Solution>
