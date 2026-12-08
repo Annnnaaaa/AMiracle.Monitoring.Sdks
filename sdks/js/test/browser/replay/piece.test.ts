@@ -10,6 +10,12 @@ async function settle(): Promise<void> {
   await new Promise((resolve) => setTimeout(resolve, 50));
 }
 
+// A tunnel send gzips first (CompressionStream, asynchronous): under a loaded test run that can take
+// longer than settle()'s 50 ms, and a send landing after its test ends is counted in the next one.
+async function sends(n: number, fetchMock: ReturnType<typeof vi.fn>): Promise<void> {
+  await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(n), { timeout: 5_000 });
+}
+
 describe("sendPiece", () => {
   let fetchMock: ReturnType<typeof vi.fn>;
   beforeEach(() => {
@@ -20,9 +26,7 @@ describe("sendPiece", () => {
 
   it("tunnel: gzips {type, payload} to /r with the visit header", async () => {
     sendPiece("record", { events: [{ type: 2 }], timestamp: 5 }, "tok-1", tunnel);
-    await settle();
-
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    await sends(1, fetchMock);
     const [url, init] = fetchMock.mock.calls[0]!;
     expect(url).toBe("/_m/r");
     expect(init.headers["content-encoding"]).toBe("gzip");
@@ -51,7 +55,7 @@ describe("sendPiece", () => {
   it("an ordinary piece is a plain fetch, never keepalive (the page's keepalive quota stays with error reports)", async () => {
     sendPiece("record", { events: [{ type: 3 }], timestamp: 1 }, "t", tunnel);
     sendPiece("record", { events: [{ type: 3 }], timestamp: 2 }, "t", direct);
-    await settle();
+    await sends(2, fetchMock);
     expect(fetchMock.mock.calls.map((c) => c[1].keepalive)).toEqual([false, false]);
   });
 
@@ -92,6 +96,7 @@ describe("sendPiece", () => {
   it("never throws, and does not retry, when the network fails", async () => {
     fetchMock.mockRejectedValue(new Error("offline"));
     expect(() => sendPiece("record", { events: [{ type: 2 }], timestamp: 1 }, "t", tunnel)).not.toThrow();
+    await sends(1, fetchMock);
     await settle();
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
