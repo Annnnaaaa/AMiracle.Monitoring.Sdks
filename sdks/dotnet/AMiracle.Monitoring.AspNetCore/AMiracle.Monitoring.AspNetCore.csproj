@@ -7,7 +7,9 @@
     <!-- Package -->
     <PackageId>AMiracle.Monitoring.AspNetCore</PackageId>
     <Version>0.1.0</Version>
-    <Authors>AMiracle</Authors>
+    <Authors>A Miracle</Authors>
+    <Copyright>Copyright 2026 A Miracle</Copyright>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <Description>One line to send an ASP.NET Core app's traces, metrics and logs to AMiracle.Monitoring (OpenTelemetry over OTLP/HTTP) and its exceptions to GlitchTip (Sentry SDK).</Description>
     <PackageTags>opentelemetry;observability;sentry;glitchtip;amiracle</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>

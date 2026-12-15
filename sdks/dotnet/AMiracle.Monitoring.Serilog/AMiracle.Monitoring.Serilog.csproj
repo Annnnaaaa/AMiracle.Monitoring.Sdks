@@ -5,7 +5,9 @@
     <RootNamespace>AMiracle.Monitoring</RootNamespace>
     <PackageId>AMiracle.Monitoring.Serilog</PackageId>
     <Version>0.1.0</Version>
-    <Authors>AMiracle</Authors>
+    <Authors>A Miracle</Authors>
+    <Copyright>Copyright 2026 A Miracle</Copyright>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <Description>Serilog sink settings for AMiracle.Monitoring: sends Serilog events over OTLP/HTTP with the same endpoint, key and identity as AMiracle.Monitoring.AspNetCore.</Description>
     <PackageTags>serilog;opentelemetry;observability;amiracle</PackageTags>
     <IsPackable>true</IsPackable>

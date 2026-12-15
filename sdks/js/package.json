@@ -2,7 +2,7 @@
   "name": "@annnnaaaa/monitoring",
   "version": "0.2.0",
   "description": "AMiracle.Monitoring JavaScript SDK: browser, Node, edge and Next.js telemetry (OTLP, PII scrubbing, privacy-first analytics).",
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Annnnaaaa/AMiracle.Monitoring.Sdks.git",

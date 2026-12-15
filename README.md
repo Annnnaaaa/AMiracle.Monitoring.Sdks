@@ -15,6 +15,10 @@ Underneath they use the official OpenTelemetry and Sentry SDKs; errors go to Gli
 
 An app gets its settings (endpoint, key, app name, environment, error DSN) when it is registered on the server. Each SDK's README lists them; with no key or endpoint an SDK sends nothing and the app keeps working.
 
+## Licence
+
+[Apache License 2.0](LICENSE). Copyright 2026 A Miracle. The licence grants no right to use the names or marks of A Miracle ([NOTICE](NOTICE)).
+
 ## Releases
 
 Each SDK is versioned and released on its own, from a tag: `js-v<version>`, `dotnet-v<version>`, `flutter-v<version>`. See [SECURITY.md](SECURITY.md) for how releases are published and verified.
