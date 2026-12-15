@@ -124,7 +124,7 @@
     "protobufjs": "8.8.1",
     "tsup": "9.0.0",
     "typescript": "5.9.3",
-    "vite": "8.3.4",
+    "vite": "8.3.7",
     "vitest": "5.0.5",
     "winston": "3.19.0"
   },
