@@ -136,8 +136,8 @@ describe("browser bundle sizes", () => {
     // import goes through the package name (a self-reference), so the bundler reads this
     // package.json as an app's bundler would; the dependencies stay external, they are not under test.
     for (const [specifier, marker, platform] of [
-      ["@annnnaaaa/monitoring/script", "data-app", "browser"],
-      ["@annnnaaaa/monitoring/node/register", "AMIRACLE_INGEST_ENDPOINT", "node"],
+      ["@a-miracle/monitoring/script", "data-app", "browser"],
+      ["@a-miracle/monitoring/node/register", "AMIRACLE_INGEST_ENDPOINT", "node"],
     ] as const) {
       const entry = join(work, `side-effect-${platform}.js`);
       writeFileSync(entry, `import "${specifier}";\n`);

@@ -428,7 +428,7 @@ describe("adapters: express middleware", () => {
   });
 });
 
-describe("@annnnaaaa/monitoring/next/tunnel (the entry an app's route re-exports)", () => {
+describe("@a-miracle/monitoring/next/tunnel (the entry an app's route re-exports)", () => {
   it("exports GET for /_m/c as well as POST, so `export { GET, POST }` works", async () => {
     const entry = await import("../../src/next/tunnel.js");
     expect(typeof entry.GET).toBe("function");

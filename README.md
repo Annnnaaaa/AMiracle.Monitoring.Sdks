@@ -4,7 +4,7 @@ Client libraries that send an app's errors, traces, logs, metrics and privacy-fi
 
 | Package | Platform | Install |
 |---|---|---|
-| [`@annnnaaaa/monitoring`](sdks/js) | Node, Next.js, Express, edge runtimes, browsers, `<script>` tag | `npm install @annnnaaaa/monitoring` |
+| [`@a-miracle/monitoring`](sdks/js) | Node, Next.js, Express, edge runtimes, browsers, `<script>` tag | `npm install @a-miracle/monitoring` |
 | [`AMiracle.Monitoring.AspNetCore`](sdks/dotnet/AMiracle.Monitoring.AspNetCore) | ASP.NET Core and .NET worker services | `dotnet add package AMiracle.Monitoring.AspNetCore` |
 | [`AMiracle.Monitoring.Serilog`](sdks/dotnet/AMiracle.Monitoring.Serilog) | Serilog on top of the above | `dotnet add package AMiracle.Monitoring.Serilog` |
 | [`amiracle_monitoring`](sdks/flutter/amiracle_monitoring) | Flutter (Android, iOS, desktop; web: errors and analytics) | `flutter pub add amiracle_monitoring` |

@@ -1,4 +1,4 @@
-// `@annnnaaaa/monitoring/edge`: Cloudflare Workers, Vercel Edge Functions and Next.js middleware.
+// `@a-miracle/monitoring/edge`: Cloudflare Workers, Vercel Edge Functions and Next.js middleware.
 // See src/edge/index.ts for the implementation; this file only re-exports it, the same pattern
 // as src/tunnel.ts and src/next/tunnel.ts (one root file per package.json "exports" subpath).
 //

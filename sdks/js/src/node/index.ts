@@ -1,4 +1,4 @@
-// The Node entry point: `import { startMonitoring } from "@annnnaaaa/monitoring/node"`. One
+// The Node entry point: `import { startMonitoring } from "@a-miracle/monitoring/node"`. One
 // function sends traces, metrics and logs to AMiracle.Monitoring and exceptions to GlitchTip.
 // With no ingest key and no endpoint it exports nothing and says so in one log line. Telemetry
 // never throws into the app: exporters run in the background, with bounded buffers and short

@@ -4,7 +4,7 @@ import { startReceiver, type Receiver } from "../support/otlp-receiver.js";
 
 // Next.js catches errors thrown in route handlers, server components and server actions itself;
 // they reach a monitoring package only through instrumentation.ts's onRequestError hook, which
-// @annnnaaaa/monitoring/next forwards here on the Node.js runtime.
+// @a-miracle/monitoring/next forwards here on the Node.js runtime.
 
 let receiver: Receiver | undefined;
 let handle: MonitoringHandle | undefined;

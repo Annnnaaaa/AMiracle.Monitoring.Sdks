@@ -1,4 +1,4 @@
-// `@annnnaaaa/monitoring/edge`: Cloudflare Workers (`withMonitoring`) and Vercel Edge
+// `@a-miracle/monitoring/edge`: Cloudflare Workers (`withMonitoring`) and Vercel Edge
 // Functions/Next.js middleware (`startEdgeMonitoring`). Settings come from the platform's own
 // `env` -- a Worker has no `process.env` at module load, and env bindings only exist per-request
 // (brief) -- never from a module-level `process.env` read the way node/index.ts does.

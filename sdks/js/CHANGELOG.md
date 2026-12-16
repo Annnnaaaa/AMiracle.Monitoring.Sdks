@@ -1,9 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **Renamed to `@a-miracle/monitoring`**, published on npmjs.com. Earlier builds were `@annnnaaaa/monitoring` on a private registry: an app replaces the old name in its `package.json` and imports; nothing else changes.
+
 ## 0.2.0 (2026-11-28)
 
 - **Session replay and heatmaps** (browser, Next.js and Express tunnel). Off until the app's registration on the server says otherwise (`monitoring.replay` with mode `errors` or `sample`, `monitoring.heatmaps`), changed live without a redeploy. All text, inputs and every attribute off a structural allowlist are always masked (ids and anchors become per-page tokens), images, video, canvas and iframes are blocked, URLs are anonymized; `data-amiracle-unmask` shows an element's own text. Recordings go to Umami through the tunnel (new kinds `/_m/c` settings, `/_m/v` visit token, `/_m/r` pieces; replay has its own 20 requests a minute bucket). Errors carry the GlitchTip tag `replay` with the link. New options `replay` and `replayConsent`, new export `setReplayConsent`, script tag `data-replay="false"` (the script-tag build has heatmaps but no recorder). Lazy loader chunk 2.7 KB and recorder chunk 28.0 KB gzipped; first load +0.54 KB (measured 13.66 -> 14.20 KB gz; the earlier 13.0 KB figure predated other changes and was not re-measured until 2026-11-28).
-- **Action for Next.js and Express apps:** the tunnel route now needs `GET` as well as `POST`: `export { GET, POST } from "@annnnaaaa/monitoring/next/tunnel"`; Express `app.all("/_m/:kind", amiracleTunnel())`. Without it replay and heatmaps stay off; nothing else changes.
+- **Action for Next.js and Express apps:** the tunnel route now needs `GET` as well as `POST`: `export { GET, POST } from "@a-miracle/monitoring/next/tunnel"`; Express `app.all("/_m/:kind", amiracleTunnel())`. Without it replay and heatmaps stay off; nothing else changes.
 - **Breaking: browser traces are off by default.** `initMonitoring({ traces })` and the script tag's `data-traces` now default to `false`; pass `traces: true` / `data-traces="true"` to keep them. The pilot measured about +100 ms total blocking time with traces on (decided 2026-10-31).
 - Under Node/Next.js, a server span that the sample ratio drops is recorded but not sampled, so `http.server.request.duration` counts every request (it used to count only sampled ones); nothing extra is exported.
 - Browser traces: the last flush at page hide is budgeted. One 60 KB budget covers the whole hide episode (visibilitychange or pagehide), fetch/XHR and still-open spans go first, spans that do not fit are dropped (`droppedAtHide()`), and batches are 64 spans, so the browser's 64 KB beacon limit no longer loses the final payload whole.

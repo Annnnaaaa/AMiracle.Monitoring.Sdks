@@ -1,4 +1,4 @@
-// `@annnnaaaa/monitoring/next`: `register()` for Next.js's `instrumentation.ts`, and
+// `@a-miracle/monitoring/next`: `register()` for Next.js's `instrumentation.ts`, and
 // `withAMiracle` (config.ts) for source-map upload at build time. Next.js calls `register()`
 // once per runtime the app actually uses (Node and/or edge), at server start -- before any route
 // module loads, which is exactly the ordering the Node entry's plain-ESM http/pino/winston
@@ -19,7 +19,7 @@ export { withAMiracle } from "./config.js";
 /**
  * Next.js's `onRequestError` (instrumentation.ts, Next 15+): errors in route handlers, server
  * components, server actions and middleware, which Next.js catches itself. Export it next to
- * `register`: `export { register, onRequestError } from "@annnnaaaa/monitoring/next";`
+ * `register`: `export { register, onRequestError } from "@a-miracle/monitoring/next";`
  */
 export async function onRequestError(
   error: unknown,

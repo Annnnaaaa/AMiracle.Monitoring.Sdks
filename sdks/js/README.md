@@ -1,4 +1,4 @@
-# @annnnaaaa/monitoring
+# @a-miracle/monitoring
 
 AMiracle.Monitoring for JavaScript: Node, Next.js, Express, edge runtimes (Cloudflare Workers, Vercel Edge), browsers and plain `<script>`-tag sites.
 
@@ -10,14 +10,14 @@ AMiracle.Monitoring for JavaScript: Node, Next.js, Express, edge runtimes (Cloud
 ## Install
 
 ```bash
-npm install @annnnaaaa/monitoring
+npm install @a-miracle/monitoring
 ```
 
 To try an unpublished change, pack it locally instead:
 
 ```bash
 npm ci && npm run build && mkdir -p artifacts && npm pack --pack-destination artifacts
-npm install /path/to/artifacts/annnnaaaa-monitoring-<version>.tgz   # in the app
+npm install /path/to/artifacts/a-miracle-monitoring-<version>.tgz   # in the app
 ```
 
 The SDK sends to an AMiracle.Monitoring server. Registering the app there (a web app with its origins, or a service) produces a file that holds every setting below.
@@ -43,7 +43,7 @@ No key, DSN or website id means that feature does nothing. A bad value is a warn
 
 ```ts
 // instrumentation.ts
-export { register, onRequestError } from "@annnnaaaa/monitoring/next";
+export { register, onRequestError } from "@a-miracle/monitoring/next";
 ```
 
 **List your backend's host in `AMIRACLE_TRACE_PROPAGATION`** (for example the API that server components and route handlers call): the server sends `traceparent` only to listed hosts, so without it the backend's spans start traces of their own.
@@ -52,13 +52,13 @@ export { register, onRequestError } from "@annnnaaaa/monitoring/next";
 
 ```ts
 // next.config.ts
-import { withAMiracle } from "@annnnaaaa/monitoring/next";
+import { withAMiracle } from "@a-miracle/monitoring/next";
 export default withAMiracle({ /* your config */ });
 ```
 
 ```ts
 // app/%5Fm/[kind]/route.ts   ("%5F" is how Next names a folder starting with "_")
-export { GET, POST } from "@annnnaaaa/monitoring/next/tunnel";
+export { GET, POST } from "@a-miracle/monitoring/next/tunnel";
 ```
 
 (`GET` serves the replay settings, `POST` everything else. A route file that exports only `POST` still works for errors and analytics, but replay and heatmaps then stay off.)
@@ -66,7 +66,7 @@ export { GET, POST } from "@annnnaaaa/monitoring/next/tunnel";
 ```tsx
 // a client component in the root layout
 "use client";
-import { initMonitoring } from "@annnnaaaa/monitoring/browser";
+import { initMonitoring } from "@a-miracle/monitoring/browser";
 initMonitoring({ app: "example-app", env: "production", release: process.env.NEXT_PUBLIC_RELEASE });
 ```
 
@@ -91,14 +91,14 @@ initMonitoring({
 
 ```ts
 // first import of the process
-import { startMonitoring } from "@annnnaaaa/monitoring/node";
+import { startMonitoring } from "@a-miracle/monitoring/node";
 startMonitoring();
 ```
 
-or `node --import @annnnaaaa/monitoring/node/register app.js`. The tunnel for an Express app that serves a browser front end:
+or `node --import @a-miracle/monitoring/node/register app.js`. The tunnel for an Express app that serves a browser front end:
 
 ```ts
-import { amiracleTunnel } from "@annnnaaaa/monitoring/tunnel";
+import { amiracleTunnel } from "@a-miracle/monitoring/tunnel";
 app.all("/_m/:kind", amiracleTunnel());   // GET (replay settings) as well as POST
 ```
 
@@ -107,7 +107,7 @@ Mount the tunnel **before** any body parser (`express.json()`, `bodyParser`, `co
 Errors the app handles itself never reach a process-level handler; Express turns every thrown error into a handled 500. Report them with `captureError`:
 
 ```ts
-import { captureError } from "@annnnaaaa/monitoring/node";
+import { captureError } from "@a-miracle/monitoring/node";
 app.use((err, req, res, next) => { captureError(err); res.status(500).end(); });
 ```
 
@@ -118,7 +118,7 @@ Serverless handlers wrap their work in `flushAfter(...)` so telemetry leaves bef
 ## Edge (Cloudflare Workers, Vercel Edge)
 
 ```ts
-import { withMonitoring } from "@annnnaaaa/monitoring/edge";
+import { withMonitoring } from "@a-miracle/monitoring/edge";
 export default withMonitoring({ async fetch(request, env, ctx) { /* ... */ } });
 ```
 
@@ -192,7 +192,7 @@ On recorded pages, ids and anchors are replaced by tokens: `id`, `for`, `aria-la
 
 - Replay follows analytics: with `analytics: false` or Do Not Track set, nothing is recorded (heatmaps too).
 - `replay: false` in `initMonitoring` (script tag: `data-replay="false"`) turns replay and heatmaps off in the code. Default is on in code, but nothing records until the app's settings say so.
-- Optional consent gate: `initMonitoring({ replayConsent: () => hasConsent() })` or `setReplayConsent(true | false)` (exported from `@annnnaaaa/monitoring/browser`). A withdrawn consent stops recording and drops what is buffered; it does not resume on the same page.
+- Optional consent gate: `initMonitoring({ replayConsent: () => hasConsent() })` or `setReplayConsent(true | false)` (exported from `@a-miracle/monitoring/browser`). A withdrawn consent stops recording and drops what is buffered; it does not resume on the same page.
 - Nothing is written to cookies or browser storage.
 - The error report in GlitchTip carries the tag `replay` with the link to the replay in Umami, when a replay covers it.
 - If the settings request fails or answers something unexpected, nothing records and the rest of the SDK is unaffected.

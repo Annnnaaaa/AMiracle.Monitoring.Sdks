@@ -8,4 +8,4 @@
 // satisfies Next.js 16's own generated route type-checking (`.next/types/.../route.ts`, enforced
 // under `--webpack`) -- an earlier version of this file needed a locally-narrower-typed wrapper
 // to pass that check; it no longer does.
-export { POST } from "@annnnaaaa/monitoring/next/tunnel";
+export { POST } from "@a-miracle/monitoring/next/tunnel";

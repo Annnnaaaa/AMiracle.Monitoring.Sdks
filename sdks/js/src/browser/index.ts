@@ -1,5 +1,5 @@
 // The browser entry point: `import { initMonitoring, track, captureError } from
-// "@annnnaaaa/monitoring/browser"`. One call wires up errors, analytics, vitals and traces,
+// "@a-miracle/monitoring/browser"`. One call wires up errors, analytics, vitals and traces,
 // each independently switchable (default on) and, for the two with a sizeable dependency of
 // their own (Sentry for errors, the OpenTelemetry web SDK for traces), loaded only through a
 // dynamic `import()` when its flag is actually true -- a static top-level import ships in the
