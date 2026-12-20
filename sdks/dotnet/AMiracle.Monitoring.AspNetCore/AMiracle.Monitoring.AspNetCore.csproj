@@ -6,7 +6,7 @@
 
     <!-- Package -->
     <PackageId>AMiracle.Monitoring.AspNetCore</PackageId>
-    <Version>0.1.1</Version>
+    <Version>0.1.2</Version>
     <Authors>A Miracle</Authors>
     <Copyright>Copyright 2026 A Miracle</Copyright>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
@@ -19,8 +19,6 @@
     <!-- Source Link (built into the .NET SDK for GitHub): debuggers step into the exact commit. -->
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
-    <IncludeSymbols>true</IncludeSymbols>
-    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
     <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
