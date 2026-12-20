@@ -6,7 +6,7 @@
 
     <!-- Package -->
     <PackageId>AMiracle.Monitoring.AspNetCore</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Authors>A Miracle</Authors>
     <Copyright>Copyright 2026 A Miracle</Copyright>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>

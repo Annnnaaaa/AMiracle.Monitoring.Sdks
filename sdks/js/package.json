@@ -1,24 +1,19 @@
 {
   "name": "@a-miracle/monitoring",
-  "version": "0.2.1",
+  "version": "0.2.3",
   "description": "AMiracle.Monitoring JavaScript SDK: browser, Node, edge and Next.js telemetry (OTLP, PII scrubbing, privacy-first analytics).",
-  "license": "Apache-2.0",
+  "homepage": "https://github.com/Annnnaaaa/AMiracle.Monitoring.Sdks#readme",
+  "bugs": {
+    "url": "https://github.com/Annnnaaaa/AMiracle.Monitoring.Sdks/issues"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Annnnaaaa/AMiracle.Monitoring.Sdks.git",
     "directory": "sdks/js"
   },
-  "publishConfig": {
-    "access": "public"
-  },
+  "license": "Apache-2.0",
+  "author": "A Miracle",
   "type": "module",
-  "sideEffects": [
-    "./dist/script.js",
-    "./dist/node-register.js"
-  ],
-  "engines": {
-    "node": ">=20"
-  },
   "exports": {
     "./browser": {
       "types": "./dist/browser.d.ts",
@@ -55,7 +50,7 @@
     }
   },
   "bin": {
-    "amiracle-next-build": "./dist/amiracle-next-build.js"
+    "amiracle-next-build": "dist/amiracle-next-build.js"
   },
   "files": [
     "dist",
@@ -100,18 +95,6 @@
     "@sentry/vercel-edge": "11.22.0",
     "web-vitals": "6.2.0"
   },
-  "peerDependencies": {
-    "express": "^5",
-    "next": ">=15"
-  },
-  "peerDependenciesMeta": {
-    "express": {
-      "optional": true
-    },
-    "next": {
-      "optional": true
-    }
-  },
   "devDependencies": {
     "@types/express": "5.0.6",
     "@types/node": "26.6.5",
@@ -128,6 +111,28 @@
     "vitest": "5.0.5",
     "winston": "3.19.0"
   },
+  "peerDependencies": {
+    "express": "^5",
+    "next": ">=15"
+  },
+  "peerDependenciesMeta": {
+    "express": {
+      "optional": true
+    },
+    "next": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": [
+    "./dist/script.js",
+    "./dist/node-register.js"
+  ],
   "allowScripts": {
     "protobufjs@7.6.6": true,
     "esbuild@0.28.2": true,

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3 (2026-12-20)
+
+- First version published by GitHub Actions, with npm provenance. No code changes. The package metadata gains a homepage, issue link and author, and loses a `main` entry that pointed at a file that does not exist. (0.2.2 was never published.)
+
 ## 0.2.1 (2026-12-20)
 
 - **Renamed to `@a-miracle/monitoring`**, published on npmjs.com. Earlier builds were `@annnnaaaa/monitoring` on a private registry: an app replaces the old name in its `package.json` and imports; nothing else changes.
