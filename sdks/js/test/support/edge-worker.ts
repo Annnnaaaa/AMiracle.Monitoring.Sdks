@@ -11,9 +11,9 @@
 // resolve at all (a constraint this package no longer relies on avoiding, per R14).
 
 import * as esbuild from "esbuild";
-import { Miniflare, type MiniflareOptions } from "miniflare";
+import { convertV4MiniflareOptions, Miniflare } from "miniflare";
 
-/** The newest compatibility date the pinned workerd build (miniflare 4.20260730.0) supports;
+/** A compatibility date the pinned workerd build (miniflare 5.20261216.0) supports;
  *  kept as one constant so every test file agrees on it. */
 export const COMPATIBILITY_DATE = "2026-08-06";
 
@@ -45,17 +45,15 @@ export interface TestWorker {
 export async function startTestWorker(
   fixturePath: string,
   bindings: Record<string, string>,
-  options: Partial<MiniflareOptions> = {},
 ): Promise<TestWorker> {
   const script = await buildWorker(fixturePath);
-  const mf = new Miniflare({
+  const mf = new Miniflare(convertV4MiniflareOptions({
     modules: true,
     script,
     compatibilityDate: COMPATIBILITY_DATE,
     compatibilityFlags: ["nodejs_compat"],
     bindings,
-    ...options,
-  });
+  }));
   // Miniflare boots workerd lazily on the first dispatch; forcing it here keeps setup errors out
   // of the first real assertion in a test.
   await mf.ready;

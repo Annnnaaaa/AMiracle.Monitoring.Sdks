@@ -3,6 +3,7 @@
 ## Unreleased
 
 - **Renamed to `@a-miracle/monitoring`**, published on npmjs.com. Earlier builds were `@annnnaaaa/monitoring` on a private registry: an app replaces the old name in its `package.json` and imports; nothing else changes.
+- Sentry 11.8 -> 11.22: its `glob` and `minimatch` dependencies had moderate npm audit advisories, which installing this package reported too.
 
 ## 0.2.0 (2026-11-28)
 
